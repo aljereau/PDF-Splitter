@@ -14,18 +14,19 @@ Een eenvoudige desktop applicatie om PDF-bestanden te splitsen in verschillende 
 ## 🚀 Gebruik voor Eindgebruikers (Niet-Technisch)
 
 ### Windows Gebruikers:
-1. **Download** het nieuwste `PDF_Splitter.exe` bestand van [GitHub Releases](https://github.com/aljereau/PDF-Splitter/actions)
+1. **Download** het nieuwste `PDF_Splitter.exe` bestand van [GitHub Releases](https://github.com/aljereau/PDF-Splitter/releases/latest) ⬅️ **Geen GitHub account nodig!**
 2. **Dubbelklik** op het bestand om de applicatie te starten
 3. **Selecteer** je PDF en kies een splitsoptie
 4. **Klaar!** - Geen installatie of Python vereist
 
 ### Mac Gebruikers:
-1. **Download** de nieuwste `PDF_Splitter.app` van [GitHub Releases](https://github.com/aljereau/PDF-Splitter/actions)
-2. **Verwijder de quarantine flag** (belangrijk!):
+1. **Download** de nieuwste `PDF_Splitter.app.zip` van [GitHub Releases](https://github.com/aljereau/PDF-Splitter/releases/latest) ⬅️ **Geen GitHub account nodig!**
+2. **Pak het zip-bestand uit**
+3. **Verwijder de quarantine flag** (belangrijk!):
    ```bash
    xattr -cr PDF_Splitter.app
    ```
-3. **Dubbelklik** op de applicatie om deze te starten
+4. **Dubbelklik** op de applicatie om deze te starten
 
 **Let op:** Als je de melding "PDF_Splitter is beschadigd" krijgt, zie [Mac Setup Guide](MAC_SETUP.md) voor oplossingen.
 

@@ -1,0 +1,126 @@
+name: Create Release with Executables
+
+on:
+  push:
+    tags:
+      - 'v*'  # Triggers on version tags like v1.0.0, v1.1.0, etc.
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    outputs:
+      upload_url: ${{ steps.create_release.outputs.upload_url }}
+      version: ${{ steps.get_version.outputs.version }}
+    steps:
+    - name: Get version from tag
+      id: get_version
+      run: |
+        if [ "${{ github.ref_type }}" = "tag" ]; then
+          echo "version=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+        else
+          echo "version=latest" >> $GITHUB_OUTPUT
+        fi
+    
+    - name: Create Release
+      id: create_release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ steps.get_version.outputs.version }}
+        release_name: PDF Splitter ${{ steps.get_version.outputs.version }}
+        body: |
+          ## PDF Splitter Release
+          
+          ### Windows Users:
+          Download `PDF_Splitter.exe` below and double-click to run. No installation needed!
+          
+          ### Mac Users:
+          Download `PDF_Splitter.app.zip`, extract it, then run:
+          ```bash
+          xattr -cr PDF_Splitter.app
+          ```
+          Double-click to open.
+          
+          ### Changes
+          Automatic build from the latest code.
+        draft: false
+        prerelease: false
+
+  build-windows:
+    needs: create-release
+    runs-on: windows-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Clean build directories
+      run: |
+        if (Test-Path "dist") { Remove-Item -Recurse -Force "dist" }
+        if (Test-Path "build") { Remove-Item -Recurse -Force "build" }
+    
+    - name: Build Windows executable
+      run: |
+        pyinstaller --onefile --windowed --name "PDF_Splitter" --distpath "dist" --workpath "build" --specpath "build" -y main.py
+    
+    - name: Upload Windows executable to release
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ needs.create-release.outputs.upload_url }}
+        asset_path: dist/PDF_Splitter.exe
+        asset_name: PDF_Splitter.exe
+        asset_content_type: application/octet-stream
+  
+  build-mac:
+    needs: create-release
+    runs-on: macos-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Clean build directories
+      run: |
+        rm -rf dist build
+    
+    - name: Build Mac application
+      run: |
+        pyinstaller --onedir --windowed --name "PDF_Splitter" --distpath "dist" --workpath "build" --specpath "build" -y main.py
+    
+    - name: Zip Mac application
+      run: |
+        cd dist
+        zip -r PDF_Splitter.app.zip PDF_Splitter.app
+    
+    - name: Upload Mac application to release
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ needs.create-release.outputs.upload_url }}
+        asset_path: dist/PDF_Splitter.app.zip
+        asset_name: PDF_Splitter.app.zip
+        asset_content_type: application/zip
+
