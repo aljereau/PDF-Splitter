@@ -65,12 +65,17 @@ jobs:
     
     - name: Build Windows executable
       run: |
-        pyinstaller --onefile --windowed --name "PDF_Splitter" --distpath "dist" --workpath "build" --specpath "build" -y main.py
+        pyinstaller --onedir --windowed --name "PDF_Splitter" --distpath "dist" --workpath "build" --specpath "build" -y main.py
     
-    - name: Upload Windows executable to release
+    - name: Create Windows portable package
+      run: |
+        cd dist
+        Compress-Archive -Path PDF_Splitter -DestinationPath PDF_Splitter_Windows_Portable.zip
+    
+    - name: Upload Windows portable to release
       uses: softprops/action-gh-release@v1
       with:
-        files: dist/PDF_Splitter.exe
+        files: dist/PDF_Splitter_Windows_Portable.zip
   
   build-mac:
     needs: build-and-release
