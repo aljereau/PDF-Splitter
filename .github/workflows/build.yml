@@ -29,7 +29,7 @@ jobs:
         pyinstaller --onefile --windowed --name "PDF_Splitter" --distpath "dist" --workpath "build" --specpath "build" main.py
     
     - name: Upload Windows executable
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: PDF_Splitter_Windows
         path: dist/PDF_Splitter.exe
@@ -52,10 +52,10 @@ jobs:
     
     - name: Build Mac application
       run: |
-        pyinstaller --onefile --windowed --name "PDF_Splitter" --distpath "dist" --workpath "build" --specpath "build" main.py
+        pyinstaller --onedir --windowed --name "PDF_Splitter" --distpath "dist" --workpath "build" --specpath "build" main.py
     
     - name: Upload Mac application
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: PDF_Splitter_Mac
         path: dist/PDF_Splitter.app
