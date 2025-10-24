@@ -21,8 +21,13 @@ A simple desktop application to split PDF files into different parts.
 
 ### Mac Users:
 1. **Download** the latest `PDF_Splitter.app` from [GitHub Releases](https://github.com/aljereau/PDF-Splitter/actions)
-2. **Double-click** the application to start it
-3. You may need to approve the app first in System Preferences > Security & Privacy
+2. **Remove the quarantine flag** (important!):
+   ```bash
+   xattr -cr PDF_Splitter.app
+   ```
+3. **Double-click** the application to start it
+
+**Note:** If you get the message "PDF_Splitter is damaged", see [Mac Setup Guide](MAC_SETUP.md) for solutions.
 
 ## 📖 How to Use
 

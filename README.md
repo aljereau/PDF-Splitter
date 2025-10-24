@@ -21,8 +21,13 @@ Een eenvoudige desktop applicatie om PDF-bestanden te splitsen in verschillende 
 
 ### Mac Gebruikers:
 1. **Download** de nieuwste `PDF_Splitter.app` van [GitHub Releases](https://github.com/aljereau/PDF-Splitter/actions)
-2. **Dubbelklik** op de applicatie om deze te starten
-3. Mogelijk moet je de app eerst goedkeuren in Systeemvoorkeuren > Beveiliging en privacy
+2. **Verwijder de quarantine flag** (belangrijk!):
+   ```bash
+   xattr -cr PDF_Splitter.app
+   ```
+3. **Dubbelklik** op de applicatie om deze te starten
+
+**Let op:** Als je de melding "PDF_Splitter is beschadigd" krijgt, zie [Mac Setup Guide](MAC_SETUP.md) voor oplossingen.
 
 ## 📖 Hoe te Gebruiken
 
