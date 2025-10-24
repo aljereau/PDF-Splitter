@@ -24,9 +24,14 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
     
+    - name: Clean build directories
+      run: |
+        if (Test-Path "dist") { Remove-Item -Recurse -Force "dist" }
+        if (Test-Path "build") { Remove-Item -Recurse -Force "build" }
+    
     - name: Build Windows executable
       run: |
-        pyinstaller --onefile --windowed --name "PDF_Splitter" --distpath "dist" --workpath "build" --specpath "build" main.py
+        pyinstaller --onefile --windowed --name "PDF_Splitter" --distpath "dist" --workpath "build" --specpath "build" -y main.py
     
     - name: Upload Windows executable
       uses: actions/upload-artifact@v4
@@ -50,9 +55,13 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
     
+    - name: Clean build directories
+      run: |
+        rm -rf dist build
+    
     - name: Build Mac application
       run: |
-        pyinstaller --onedir --windowed --name "PDF_Splitter" --distpath "dist" --workpath "build" --specpath "build" main.py
+        pyinstaller --onedir --windowed --name "PDF_Splitter" --distpath "dist" --workpath "build" --specpath "build" -y main.py
     
     - name: Upload Mac application
       uses: actions/upload-artifact@v4
